@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.webp binary
+*.woff binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.zip binary
+START.txt -text

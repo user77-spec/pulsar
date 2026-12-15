@@ -1,0 +1,35 @@
+vec3 vinyl(vec2 p){
+    vec2 u=rot(-.12)*p;
+    u.x+=.125;
+    float r=length(u);
+    vec2 spin=rot(-1.38*D)*u;
+    vec3 ruby=vec3(1.,.026,.046),cream=vec3(1.,.74,.44);
+    vec3 c=vec3(.048,.019,.036)+ruby*.28*bell((r-.422)*9.);
+    float a=atan(u.y,u.x)+.84+.16*sin(.7*T)+.09*M;
+    float gloss=bell(3.9*sin(a))+.31*bell(8.*cos(a+.17));
+    float track=.54+.42*sin(1210.*r+2.*sin(94.*r)+D);
+    vec3 disk=vec3(.01,.012,.027)+vec3(.68,.75,1.)*gloss*(.13+.25*track+.32*H);
+    disk+=ruby*bell(7.*sin(a-.47))*track*(.19+SN);
+    disk+=vec3(.09,.079,.13)*bell(5.*sin(94.*r));
+    float h=abs(atan(spin.y,spin.x))/PI;
+    float bars=spec(h);
+    disk+=cream*bell((r-.154-.047*bars)*414.)*(.61+HH);
+    disk+=ruby*bell((r-.166-.17*FRONT)*127.)*1.3*SN;
+    c=mix(c,disk,disc(r,.412));
+    c+=vec3(.57,.72,1.)*bell((r-.409)*583.)*(.74+.83*K);
+    vec3 labelColor=mix(ruby,cream,smoothstep(.018,.021,spin.y))*(.84+.25*B);
+    labelColor=mix(labelColor,ruby,step(abs(spin.x-.035),.014)*step(.026,spin.y));
+    labelColor+=cream*bell((r-.112)*720.)*.61;
+    c=mix(c,labelColor,disc(r,.133));
+    c=mix(c,vec3(.12,.079,.081)+cream*(.57+u.y*14.),disc(r,.024));
+    c*=1.-disc(r,.009);
+    vec2 base=vec2(.49,.275);
+    vec2 end=vec2(.267+.052*cos(.28*T)+.004*B,.005);
+    vec2 v=end-base;
+    float t=sat(dot(u-base,v)/dot(v,v)),b=length(u-base-v*t);
+    c=mix(c,vec3(.065,.087,.11)+vec3(.96,.81,.65)*bell(155.*b),disc(b,.015));
+    c=mix(c,vec3(.13,.14,.18)+cream*bell((length(u-base)-.048)*516.),disc(length(u-base),.064));
+    vec2 tip=abs(rot(.66)*(u-end));
+    c=mix(c,vec3(.24,.25,.31),disc(max(tip.x,tip.y*.52),.022));
+    return c+ruby*(1.9+3.*HH)*bell(92.*length(u-end));
+}

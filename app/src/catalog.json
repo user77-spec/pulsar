@@ -1,0 +1,267 @@
+[
+  {
+    "title": "Классика",
+    "scenes": [
+      {
+        "id": "vortex",
+        "name": "Спираль",
+        "shape": "ring",
+        "color": "#ff71ab"
+      },
+      {
+        "id": "jump",
+        "name": "Гиперсвет",
+        "shape": "zoom",
+        "color": "#91ebff"
+      },
+      {
+        "id": "mandala",
+        "name": "Мандала",
+        "shape": "flower",
+        "color": "#ffca66"
+      },
+      {
+        "id": "eclipse",
+        "name": "Затмение",
+        "shape": "disk",
+        "color": "#ff9159"
+      },
+      {
+        "id": "coral",
+        "name": "Фрактал",
+        "shape": "ring",
+        "color": "#7bffbf"
+      },
+      {
+        "id": "sunset",
+        "name": "Синтвейв",
+        "shape": "line",
+        "color": "#ff70f5"
+      },
+      {
+        "id": "aurora",
+        "name": "Сияние",
+        "shape": "sky",
+        "color": "#75ffff"
+      },
+      {
+        "id": "strings",
+        "name": "Волны",
+        "shape": "line",
+        "color": "#d6a0ff"
+      }
+    ]
+  },
+  {
+    "title": "Природа",
+    "scenes": [
+      {
+        "id": "volcano",
+        "name": "Вулкан",
+        "shape": "line",
+        "color": "#ff7433"
+      },
+      {
+        "id": "jelly",
+        "name": "Медуза",
+        "shape": "ring",
+        "color": "#82eeff"
+      },
+      {
+        "id": "dunes",
+        "name": "Дюны",
+        "shape": "line",
+        "color": "#ffb46a"
+      },
+      {
+        "id": "helix",
+        "name": "ДНК",
+        "shape": "line",
+        "color": "#a371ff"
+      },
+      {
+        "id": "tide",
+        "name": "Прилив",
+        "shape": "line",
+        "color": "#36ccff"
+      },
+      {
+        "id": "honey",
+        "name": "Соты",
+        "shape": "ring",
+        "color": "#ffc52a"
+      },
+      {
+        "id": "orchid",
+        "name": "Орхидея",
+        "shape": "flower",
+        "color": "#fe6ac2"
+      },
+      {
+        "id": "storm",
+        "name": "Гроза",
+        "shape": "sky",
+        "color": "#ae97ff"
+      }
+    ]
+  },
+  {
+    "title": "Неон",
+    "scenes": [
+      {
+        "id": "metro",
+        "name": "Тоннель",
+        "shape": "zoom",
+        "color": "#66eaff"
+      },
+      {
+        "id": "radar",
+        "name": "Радар",
+        "shape": "ring",
+        "color": "#68ff8a"
+      },
+      {
+        "id": "city",
+        "name": "Мегаполис",
+        "shape": "line",
+        "color": "#fe809b"
+      },
+      {
+        "id": "plasma",
+        "name": "Плазма",
+        "shape": "ring",
+        "color": "#ff6a58"
+      },
+      {
+        "id": "laser",
+        "name": "Лазеры",
+        "shape": "sky",
+        "color": "#b768ff"
+      },
+      {
+        "id": "orbit",
+        "name": "Орбиты",
+        "shape": "ring",
+        "color": "#24dfff"
+      },
+      {
+        "id": "terrain",
+        "name": "Рельеф",
+        "shape": "line",
+        "color": "#53ffb6"
+      },
+      {
+        "id": "prism",
+        "name": "Витраж",
+        "shape": "flower",
+        "color": "#ff9355"
+      }
+    ]
+  },
+  {
+    "title": "Космос",
+    "scenes": [
+      {
+        "id": "saturn",
+        "name": "Сатурн",
+        "shape": "disk",
+        "color": "#ffcc8f"
+      },
+      {
+        "id": "comet",
+        "name": "Комета",
+        "shape": "sky",
+        "color": "#5aceff"
+      },
+      {
+        "id": "nova",
+        "name": "Сверхновая",
+        "shape": "ring",
+        "color": "#ff7c48"
+      },
+      {
+        "id": "dawn",
+        "name": "Рассвет",
+        "shape": "line",
+        "color": "#44d9ff"
+      },
+      {
+        "id": "binary",
+        "name": "Двойная",
+        "shape": "ring",
+        "color": "#fcad9f"
+      },
+      {
+        "id": "atlas",
+        "name": "Созвездия",
+        "shape": "sky",
+        "color": "#8fffe9"
+      },
+      {
+        "id": "pulsar",
+        "name": "Пульсар",
+        "shape": "disk",
+        "color": "#96adff"
+      },
+      {
+        "id": "nebula",
+        "name": "Туманность",
+        "shape": "sky",
+        "color": "#ff71c3"
+      }
+    ]
+  },
+  {
+    "title": "Ритм",
+    "scenes": [
+      {
+        "id": "vinyl",
+        "name": "Винил",
+        "shape": "disk",
+        "color": "#ff635a"
+      },
+      {
+        "id": "equalizer",
+        "name": "Эквалайзер",
+        "shape": "line",
+        "color": "#a0ffd4"
+      },
+      {
+        "id": "fountain",
+        "name": "Фонтаны",
+        "shape": "line",
+        "color": "#65bcff"
+      },
+      {
+        "id": "membrane",
+        "name": "Мембрана",
+        "shape": "ring",
+        "color": "#ffaf40"
+      },
+      {
+        "id": "ribbons",
+        "name": "Ленты",
+        "shape": "line",
+        "color": "#fa639e"
+      },
+      {
+        "id": "scope",
+        "name": "Осциллограф",
+        "shape": "line",
+        "color": "#6dffa7"
+      },
+      {
+        "id": "fireworks",
+        "name": "Салют",
+        "shape": "sky",
+        "color": "#ffca64"
+      },
+      {
+        "id": "disco",
+        "name": "Диско",
+        "shape": "disk",
+        "color": "#d292ff"
+      }
+    ]
+  }
+]

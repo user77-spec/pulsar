@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Пульсар 1.3.0 • Музыкальный визуализатор</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2358f4ed' d='M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0'/%3E%3C/svg%3E">
+<style>[[style.css]]</style>
+</head>
+<body>
+<div id="stage">
+ <div id="poster"></div><canvas id="display"></canvas>
+ <div id="sending" hidden><span data-i="project"></span> На проекторе <span id="sentScene"></span><button id="stopSending">Завершить показ</button></div>
+</div>
+<header class="hud">
+ <div class="brand" aria-label="Пульсар">
+ <svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+ <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round" transform="rotate(29 24 24)">
+ <path d="M3 22v4M9 15v18M15 10v28M21 3v42M27 8v32M33 13v22M39 17v14M45 22v4"/></g></svg><span>PULSAR</span>
+ </div>
+ <div class="sources" role="group" aria-label="Источник звука">
+  <button id="toFile" title="Плеер (I)" aria-pressed="true"><span data-i="note"></span><span>Плеер</span></button>
+  <button id="toMic" title="Включить микрофон (I)" aria-pressed="false"><span data-i="mic"></span><span id="micName">Микрофон</span></button>
+ </div>
+ <div class="topline">
+  <div id="stats" title="Фактическое разрешение и частота отрисовки"><i></i><span id="resolution">1080p</span><b>·</b><span id="fps">— FPS</span></div>
+  <button class="icon glass" id="settingsBtn" title="Настройки (S)" data-i="sliders" aria-expanded="false"></button>
+  <button class="glass" id="project" title="Отдельное окно без пульта (P)"><span data-i="project"></span><span class="proText">Проектор</span></button>
+  <button class="icon glass" id="full" title="На весь экран (F)" data-i="expand"></button>
+ </div>
+</header>
+<div class="lower hud">
+ <section class="scenes" aria-label="Выбор сцены">
+  <div class="row">
+   <button class="scenesTitle" id="roll" title="Свернуть или развернуть сцены" aria-expanded="true">Сцены <span data-i="down"></span></button>
+   <div id="groups" role="group" aria-label="Разделы сцен"></div>
+   <div class="opts">
+    <button id="reactBtn" aria-expanded="false" title="Реакция на музыку (R)"><span class="eqMark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Реакция</span></button>
+    <b></b>
+    <button id="colors" aria-expanded="false" title="Выбрать палитру"><i class="wheel"></i>Палитра<span data-i="down"></span></button>
+    <b></b>
+    <button id="auto" role="switch" aria-checked="false" title="Менять сцены по музыке (A)">Автосмена <i class="toggle"></i></button>
+   </div>
+  </div>
+  <div id="tiles"></div>
+ </section>
+ <section class="player" id="filesPanel" aria-label="Аудиоплеер">
+  <button id="song" title="Открыть плейлист">
+   <span id="cover"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sphere" x1=".3" y1="0" x2=".8" y2="1"><stop stop-color="#e1fffc"/><stop offset=".22" stop-color="#75f5f7"/><stop offset=".46" stop-color="#5d6ce3"/><stop offset="1" stop-color="#201436"/></linearGradient></defs><circle cx="32" cy="32" r="17" fill="url(#sphere)"/><ellipse cx="32" cy="32" rx="29" ry="7" transform="rotate(-34 32 32)" fill="none" stroke="white" stroke-width="1.1"/><path d="M14 32a18 18 0 0 1 36 0" transform="rotate(-34 32 32)" fill="url(#sphere)"/></svg></span>
+   <span class="meta"><strong id="track">Орбита</strong><small id="artist">Демотрек</small></span>
+  </button>
+  <div class="deck">
+   <div class="transport">
+    <button id="shuffle" class="icon soft" data-i="shuffle" title="Случайный порядок" aria-pressed="false"></button>
+    <button id="prev" class="icon" data-i="prev" title="Предыдущий трек"></button>
+    <button id="play" class="icon" data-i="play" title="Воспроизвести (пробел)"></button>
+    <button id="next" class="icon" data-i="next" title="Следующий трек"></button>
+    <button id="repeat" class="icon soft" data-i="repeat" title="Повтор"></button>
+   </div>
+   <div class="timing"><span id="elapsed">0:00</span><input type="range" min="0" max="1000" step="0.1" id="seek" value="0" aria-label="Позиция в треке"><span id="duration">1:04</span></div>
+  </div>
+  <div class="tools">
+   <div class="volume"><button class="icon" data-i="volume" id="mute" title="Отключить звук (M)"></button><input aria-label="Громкость" id="level" type="range" min="0" max="100" value="72"></div>
+   <button class="icon" id="listBtn" data-i="list" title="Плейлист (L)" aria-expanded="false"></button>
+   <button id="add" class="primary" title="Добавить музыку (O)"><span data-i="plus"></span><span class="addText">Добавить MP3</span></button>
+  </div>
+ </section>
+ <section id="livePanel" aria-label="Микрофон" hidden>
+  <div class="micSource">
+   <div class="micCaption"><span data-i="mic"></span><b id="micStatus">Слушаю</b><span>Без вывода в колонки</span></div>
+   <select id="devices" aria-label="Выбрать микрофон"></select>
+  </div>
+  <div class="meterLine"><div class="row"><span>Сигнал</span><output id="micDbNow">−∞ дБ</output></div><div><i id="micMeter"></i></div></div>
+  <label><span class="row">Усиление <output id="micGainText"></output></span><input type="range" aria-label="Усиление микрофона" id="micGain" min="-12" max="30" step="1"></label>
+  <label><span class="row">Порог шума <output id="micGateText"></output></span><input type="range" aria-label="Порог шума" id="micGate" min="-80" max="-20" step="1"></label>
+  <button id="endMic" title="Отключить микрофон и вернуться к плееру (I)"><span data-i="micOff"></span><span>К плееру</span></button>
+ </section>
+</div>
+<aside id="reaction" class="panel" hidden aria-label="Реакция на музыку">
+ <div class="row"><h2>Реакция на музыку</h2><button class="icon close" data-i="x" title="Закрыть"></button></div>
+ <div class="meter"><canvas id="equalizer" width="640" height="112" aria-label="Спектр звука после настройки реакции"></canvas>
+ <div class="row"><span>32 Гц</span><span>165</span><span>1,5 кГц</span><span>5,5</span><span>18 кГц</span></div></div>
+ <div id="presets"></div>
+ <div id="mixControls"></div>
+ <div id="mixNote">Меняется только картинка. Громкость музыки остаётся прежней.</div>
+</aside>
+<aside id="settings" class="panel" aria-label="Настройки" hidden>
+ <div class="row"><h2>Настройки</h2><button class="icon close" data-i="x" title="Закрыть"></button></div>
+ <div id="rendermode"></div>
+ <div class="option"><span>Разрешение</span><select id="quality" aria-label="Разрешение"><option value="auto">Авто</option><option value="1080">1080p</option><option value="900">900p</option><option value="720">720p</option></select></div>
+ <div class="option"><span>Частота кадров</span><select id="limit" aria-label="Частота кадров"><option value="60">60 FPS</option><option value="30">30 FPS</option></select></div>
+ <div class="option"><span>Интервал автосмены</span><select id="interval" aria-label="Интервал смены"><option value="8">8 сек</option><option value="16">16 сек</option><option value="30">30 сек</option><option value="60">1 мин</option><option value="120">2 мин</option></select></div>
+ <div class="option"><span>Автосмена</span><select id="rangeAuto" aria-label="Набор для автосмены"><option value="all">Все сцены</option><option value="group">Этот раздел</option></select></div>
+ <hr>
+ <div id="ranges"></div>
+ <button id="mixLink">Настроить реакцию по частотам</button>
+ <hr>
+ <button id="testGroup">Проверить раздел</button>
+ <button id="test">Проверить все сцены</button>
+ <div id="report" role="status"></div>
+ <hr>
+ <div id="packs">
+  <button id="attachPack">Подключить набор JSON</button>
+  <button id="exportPack">Сохранить раздел в JSON</button>
+  <button id="removePack" hidden>Отключить набор</button>
+  <input hidden type="file" id="packPicker" accept=".json,application/json">
+ </div>
+ <hr>
+ <button class="help" id="help"><span data-i="keys"></span>Горячие клавиши</button>
+ <div id="shortcuts" hidden>I — плеер / микрофон<br>Пробел — пуск / пауза · M — звук<br>1–8 — сцена в разделе<br>PgUp / PgDn — разделы<br>← → — все сцены подряд<br>F — весь экран · P — проектор<br>H — спрятать или вернуть пульт<br>R — реакция на музыку<br>A — автосмена · S — настройки<br>O — добавить музыку · L — плейлист<br>В окне проектора нажмите F или дважды щёлкните для полного экрана.</div>
+ <button id="reset">Сбросить настройки</button>
+</aside>
+<aside id="playlist" class="panel" hidden>
+ <div class="row"><h2>Плейлист <span id="count"></span></h2><button class="icon close" data-i="x" title="Закрыть"></button></div>
+ <div id="songs"></div>
+ <div class="row"><button id="more"><span data-i="plus"></span>Добавить музыку</button><button id="clear">Очистить</button></div>
+</aside>
+<aside id="palette" class="panel" hidden>
+ <div class="row"><h2>Палитра</h2><button class="icon close" data-i="x" title="Закрыть"></button></div><div id="swatches"></div>
+</aside>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden><span data-i="plus"></span>Добавить музыку или набор JSON</div>
+<audio id="audio" preload="metadata"></audio>
+<input hidden multiple id="pick" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.opus">
+<script>
+"use strict";
+const sources={ vert:`[[full.vert]]`, catalog:[[catalog]], programs:[[programs]], noise:"[[turb.png]]", stars:"[[stars.png]]", covers:[[covers]], demo:"[[orbit.mp3]]"};
+[[pack.js]]
+[[interface.js]]
+[[mixer.js]]
+[[spectrum.js]]
+[[audio-switch.js]]
+[[music.js]]
+[[microphone.js]]
+syncPrefs();loadSong(demo,false);
+[[render.js]]
+[[events.js]]
+</script>
+<!-- [[OFL.txt]] -->
+</body>
+</html>
